@@ -5,10 +5,9 @@ import MagneticButton from './MagneticButton';
 import { CONTACT } from '../data/contact';
 
 const BASE_LINKS = [
-  { href: '#services', label: 'Services' },
-  { href: '#work', label: 'Work' },
-  { href: '#testimonials', label: 'Reviews' },
-  { href: '#process', label: 'Process' },
+  { href: '/services', label: 'Services' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/portfolio', label: 'Work' },
   { href: '#about', label: 'About' },
   { href: '#faq', label: 'FAQ' },
 ];
@@ -16,11 +15,17 @@ const BASE_LINKS = [
 export default function Header({
   isPartner = false,
   isReviews = false,
+  isServices = false,
+  isPricing = false,
+  isPortfolio = false,
 }: {
   isPartner?: boolean;
   isReviews?: boolean;
+  isServices?: boolean;
+  isPricing?: boolean;
+  isPortfolio?: boolean;
 }) {
-  const isSubpage = isPartner || isReviews;
+  const isSubpage = isPartner || isReviews || isServices || isPricing || isPortfolio;
   const links = BASE_LINKS;
 
   const { scrollY } = useScroll();
@@ -39,13 +44,40 @@ export default function Header({
   useEffect(() => {
     if (isSubpage) return;
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`)),
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            if (e.target.id === 'services') {
+              setActive('/services');
+            } else if (e.target.id === 'work') {
+              setActive('/portfolio');
+            } else {
+              setActive(`#${e.target.id}`);
+            }
+          }
+        }),
       { rootMargin: '-45% 0px -50% 0px' },
     );
+
     BASE_LINKS.forEach((l) => {
-      const el = document.querySelector(l.href);
-      if (el) io.observe(el);
+      const selector = l.href.startsWith('#')
+        ? l.href
+        : l.href === '/services'
+        ? '#services'
+        : l.href === '/portfolio'
+        ? '#work'
+        : null;
+
+      if (selector) {
+        try {
+          const el = document.querySelector(selector);
+          if (el) io.observe(el);
+        } catch {
+          // ignore invalid selectors safely
+        }
+      }
     });
+
     return () => io.disconnect();
   }, [isSubpage]);
 
@@ -77,7 +109,15 @@ export default function Header({
           <ul className="nav__links">
             {links.map((l) => {
               const href = resolveHref(l.href);
-              const isActive = isReviews ? l.href === '/reviews' : (!isSubpage && active === l.href);
+              const isActive = isReviews
+                ? l.href === '/reviews'
+                : isServices
+                  ? l.href === '/services'
+                  : isPricing
+                    ? l.href === '/pricing'
+                    : isPortfolio
+                      ? l.href === '/portfolio'
+                      : (!isSubpage && active === l.href);
               return (
                 <li key={l.href}>
                   <a href={href} className={isActive ? 'is-active' : ''} aria-current={isActive ? 'true' : undefined}>

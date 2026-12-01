@@ -2,7 +2,7 @@ import { API_BASE } from '../config';
 
 export const CONTACT = {
   email: 'valancecollectives@gmail.com',
-  whatsapp: '6261922460',
+  whatsapp: '916261922460',
   bookingUrl: '',
   formEndpoint: `${API_BASE}/contact`,
   partnerFormEndpoint: `${API_BASE}/developer`,

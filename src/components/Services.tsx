@@ -75,19 +75,6 @@ const SERVICES: ServiceItem[] = [
 ];
 
 export default function Services() {
-  const handleSelectTopic = (topic: string) => {
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('select-contact-topic', { detail: topic }));
-      const radios = document.querySelectorAll<HTMLInputElement>('input[name="topic"]');
-      radios.forEach((r) => {
-        if (r.nextElementSibling?.textContent?.trim() === topic) {
-          r.checked = true;
-          r.click();
-        }
-      });
-    }
-  };
-
   return (
     <section className="section services" id="services">
       <div className="container">
@@ -115,18 +102,21 @@ export default function Services() {
                   {s.tag && <span className="svc-card__tag">{s.tag}</span>}
                 </div>
                 <a
-                  href="#contact"
-                  onClick={() => handleSelectTopic(s.topic)}
+                  href={`/services#${s.id}`}
                   className="svc-card__action"
-                  aria-label={`Discuss ${s.title}`}
+                  aria-label={`View detailed ${s.title}`}
                 >
-                  <span>Discuss</span>
+                  <span>Details</span>
                   <span className="svc-card__arrow" aria-hidden="true">→</span>
                 </a>
               </div>
 
               {/* Title & One-line Summary */}
-              <h3 className="svc-card__title">{s.title}</h3>
+              <h3 className="svc-card__title">
+                <a href={`/services#${s.id}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                  {s.title}
+                </a>
+              </h3>
               <p className="svc-card__desc">{s.description}</p>
 
               {/* 3 Highlights */}
@@ -137,8 +127,43 @@ export default function Services() {
                   </li>
                 ))}
               </ul>
+
+              <div style={{ marginTop: 'auto', paddingTop: 14 }}>
+                <a
+                  href={`/services#${s.id}`}
+                  style={{
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    color: s.id === 'automation' ? 'var(--gold)' : 'var(--forest)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4,
+                    textDecoration: 'underline',
+                    textUnderlineOffset: 3,
+                  }}
+                >
+                  Read full breakdown &amp; deliverables ↗
+                </a>
+              </div>
             </Reveal>
           ))}
+        </div>
+
+        <div style={{ textAlign: 'center', marginTop: 44 }}>
+          <a
+            href="/services"
+            className="btn btn--ghost"
+            style={{
+              display: 'inline-flex',
+              padding: '12px 28px',
+              fontSize: '0.9rem',
+              alignItems: 'center',
+              gap: 8,
+              textDecoration: 'none',
+            }}
+          >
+            Explore all services in full detail →
+          </a>
         </div>
       </div>
     </section>

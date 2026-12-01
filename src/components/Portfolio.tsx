@@ -21,23 +21,59 @@ interface PortfolioItem {
   createdAt: string;
 }
 
-function CardMockup({ type, image, title }: { type: string; image?: string | null; title?: string }) {
+function CardMockup({
+  type,
+  image,
+  title,
+  url,
+}: {
+  type: string;
+  image?: string | null;
+  title?: string;
+  url?: string | null;
+}) {
   if (image) {
     const src =
       image.startsWith('http://') || image.startsWith('https://') || image.startsWith('/')
         ? image
         : `${API_BASE}/storage/${image}`;
 
-    return (
-      <div className="proof-mock-img" style={{ width: '100%', height: '100%', overflow: 'hidden' }}>
+    const content = (
+      <>
         <img
           src={src}
           alt={title ? `${title} project screenshot` : 'Valance case study project screenshot'}
           loading="lazy"
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          className="case-card__img"
         />
-      </div>
+        <div className="case-card__media-overlay" aria-hidden="true">
+          <span className="case-card__overlay-btn">
+            Explore Project
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </span>
+        </div>
+      </>
     );
+
+    if (url) {
+      return (
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="case-card__img-link"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          {content}
+        </a>
+      );
+    }
+
+    return <div className="case-card__img-link">{content}</div>;
   }
 
   if (type === 'Automation') {
@@ -86,7 +122,7 @@ export default function Portfolio() {
           setProjects(data.portfolios);
         }
       })
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => setLoaded(true));
   }, []);
 
@@ -116,76 +152,83 @@ export default function Portfolio() {
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.5, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
               >
+                {/* 1. Large 16:10 Project Preview Image (65–70% of Card) */}
                 <div className="case-card__media">
-                  <CardMockup type={p.category} image={p.image} title={p.title} />
+                  <CardMockup
+                    type={p.category}
+                    image={p.image}
+                    title={p.title}
+                    url={p.url}
+                  />
                   {p.isFeatured && <span className="case-card__badge">Featured</span>}
                 </div>
 
+                {/* 2. Clean Editorial Information Layout Below */}
                 <div className="case-card__body">
+                  {/* Top Row: Project Name + Category Label */}
                   <div className="case-card__header">
-                    <div>
-                      <h3 className="case-card__title">{p.title}</h3>
-                      {p.client && (
-                        <span style={{ fontSize: 13, color: '#716c60', display: 'block', marginTop: 2 }}>
-                          Client: {p.client} {p.year ? `(${p.year})` : ''}
-                        </span>
+                    <h3 className="case-card__title">
+                      {p.url ? (
+                        <a href={p.url} target="_blank" rel="noopener noreferrer">
+                          {p.title}
+                        </a>
+                      ) : (
+                        p.title
                       )}
-                    </div>
+                    </h3>
                     <span className="case-card__cat">{p.category}</span>
                   </div>
 
-                  <dl className="case-card__details">
-                    <div className="case-card__item">
-                      <dt>Problem</dt>
-                      <dd>{p.summary}</dd>
-                    </div>
-
-                    {p.solution && (
-                      <div className="case-card__item">
-                        <dt>Solution</dt>
-                        <dd>{p.solution}</dd>
-                      </div>
-                    )}
-
-                    {p.metric && (
-                      <div className="case-card__item case-card__item--metric">
-                        <dt>Result metric</dt>
-                        <dd className="case-card__metric-val">{p.metric}</dd>
-                      </div>
-                    )}
-                  </dl>
-
-                  {p.tags && p.tags.length > 0 && (
-                    <div className="case-card__footer">
-                      <span className="case-card__tools-label">Tools used:</span>
-                      <ul className="tags">
-                        {p.tags.map((t) => (
-                          <li key={t}>{t}</li>
-                        ))}
-                      </ul>
-                    </div>
+                  {/* Client Name & Year / Location */}
+                  {p.client && (
+                    <span className="case-card__client">
+                      {p.client} {p.year ? `— ${p.year}` : ''}
+                    </span>
                   )}
 
-                  {p.url && (
-                    <div style={{ marginTop: 14, paddingTop: 10, borderTop: '1px solid #e5d6bf' }}>
+                  {/* Concise 2-Line Project Description */}
+                  <p className="case-card__description">{p.summary}</p>
+
+                  {/* Technology Stack Tags + Minimal Explore CTA */}
+                  <div className="case-card__footer">
+                    {p.tags && p.tags.length > 0 ? (
+                      <ul className="case-card__tags">
+                        {p.tags.slice(0, 3).map((t) => (
+                          <li key={t}>{t}</li>
+                        ))}
+                        {p.tags.length > 3 && (
+                          <li className="case-card__tags-more">+{p.tags.length - 3}</li>
+                        )}
+                      </ul>
+                    ) : (
+                      <span className="case-card__tag-fallback">{p.category} Architecture</span>
+                    )}
+
+                    {p.url && (
                       <a
                         href={p.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        style={{
-                          fontSize: 12,
-                          fontWeight: 700,
-                          color: '#173d32',
-                          textDecoration: 'underline',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 4,
-                        }}
+                        className="case-card__cta"
                       >
-                        Visit live project ↗
+                        <span>Explore Project</span>
+                        <svg
+                          className="case-card__cta-arrow"
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <line x1="7" y1="17" x2="17" y2="7" />
+                          <polyline points="7 7 17 7 17 17" />
+                        </svg>
                       </a>
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </div>
               </motion.article>
             ))}
@@ -203,6 +246,25 @@ export default function Portfolio() {
             </a>
           </div>
         ) : null}
+
+        {hasProjects && (
+          <div style={{ textAlign: 'center', marginTop: 48 }}>
+            <a
+              href="/portfolio"
+              className="btn btn--ghost"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 8,
+                padding: '12px 28px',
+                fontSize: '0.9rem',
+                textDecoration: 'none',
+              }}
+            >
+              View all case studies in full detail →
+            </a>
+          </div>
+        )}
 
         {hasProjects && (
           <Reveal className="work__coming-soon" delay={0.2}>

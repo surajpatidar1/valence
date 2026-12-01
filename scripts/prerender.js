@@ -58,6 +58,56 @@ async function prerender() {
     console.log('✓ Injected pre-rendered HTML into dist/reviews/index.html');
   }
 
+  console.log('Pre-rendering /services (services/index.html)...');
+  const servicesHtml = render('/services');
+  const distServicesPath = path.resolve(rootDir, 'dist/services/index.html');
+  if (fs.existsSync(distServicesPath)) {
+    let html = fs.readFileSync(distServicesPath, 'utf-8');
+    html = injectRoot(html, servicesHtml);
+    fs.writeFileSync(distServicesPath, html, 'utf-8');
+    console.log('✓ Injected pre-rendered HTML into dist/services/index.html');
+  }
+
+  console.log('Pre-rendering /pricing (pricing/index.html)...');
+  const pricingHtml = render('/pricing');
+  const distPricingPath = path.resolve(rootDir, 'dist/pricing/index.html');
+  if (fs.existsSync(distPricingPath)) {
+    let html = fs.readFileSync(distPricingPath, 'utf-8');
+    html = injectRoot(html, pricingHtml);
+    fs.writeFileSync(distPricingPath, html, 'utf-8');
+    console.log('✓ Injected pre-rendered HTML into dist/pricing/index.html');
+  }
+
+  console.log('Pre-rendering /portfolio (portfolio/index.html)...');
+  const portfolioHtml = render('/portfolio');
+  const distPortfolioPath = path.resolve(rootDir, 'dist/portfolio/index.html');
+  if (fs.existsSync(distPortfolioPath)) {
+    let html = fs.readFileSync(distPortfolioPath, 'utf-8');
+    html = injectRoot(html, portfolioHtml);
+    fs.writeFileSync(distPortfolioPath, html, 'utf-8');
+    console.log('✓ Injected pre-rendered HTML into dist/portfolio/index.html');
+  }
+
+  console.log('Pre-rendering /privacy (privacy/index.html)...');
+  const privacyHtml = render('/privacy');
+  const distPrivacyPath = path.resolve(rootDir, 'dist/privacy/index.html');
+  if (fs.existsSync(distPrivacyPath)) {
+    let html = fs.readFileSync(distPrivacyPath, 'utf-8');
+    html = injectRoot(html, privacyHtml);
+    fs.writeFileSync(distPrivacyPath, html, 'utf-8');
+    console.log('✓ Injected pre-rendered HTML into dist/privacy/index.html');
+  }
+
+  console.log('Pre-rendering /terms (terms/index.html)...');
+  const termsHtml = render('/terms');
+  const distTermsPath = path.resolve(rootDir, 'dist/terms/index.html');
+  if (fs.existsSync(distTermsPath)) {
+    let html = fs.readFileSync(distTermsPath, 'utf-8');
+    html = injectRoot(html, termsHtml);
+    fs.writeFileSync(distTermsPath, html, 'utf-8');
+    console.log('✓ Injected pre-rendered HTML into dist/terms/index.html');
+  }
+
   console.log('Pre-rendering /admin (admin/index.html)...');
   const adminHtml = render('/admin');
   const distAdminPath = path.resolve(rootDir, 'dist/admin/index.html');

@@ -19,21 +19,21 @@ export default function Footer() {
           <nav aria-label="Services">
             <h4>Services</h4>
             <ul>
+              <li><a href="/services">All Services Overview</a></li>
+              <li><a href="/services#automation">Business Automation</a></li>
+              <li><a href="/services#llm">AI &amp; LLM Integration</a></li>
+              <li><a href="/services#web">Web Development</a></li>
+              <li><a href="/services#app">App Development</a></li>
+              <li><a href="/services#seo">SEO &amp; Growth</a></li>
               <li><a href="/partners">Hire developers</a></li>
-              <li><a href="/#services">Web Development</a></li>
-              <li><a href="/#services">App Development</a></li>
-              <li><a href="/#services">SEO</a></li>
-              <li><a href="/#services">Business Automation</a></li>
-              <li><a href="/#services">LLM Integration</a></li>
             </ul>
           </nav>
           <nav aria-label="Company">
             <h4>Company</h4>
             <ul>
-              <li><a href="/#work">Our work</a></li>
-              <li><a href="/#process">Our process</a></li>
+              <li><a href="/pricing">Pricing &amp; Packages</a></li>
+              <li><a href="/portfolio">Our work &amp; Case studies</a></li>
               <li><a href="/#about">About us</a></li>
-              <li><a href="/reviews">Reviews</a></li>
               <li><a href="/#faq">FAQ</a></li>
               <li><a href="/partners#developer-form">Become a partner</a></li>
               <li><a href="/#contact">Contact</a></li>
